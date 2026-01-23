@@ -3,7 +3,8 @@ import './App.css'
 import chords from './assets/chrods.json'
 import scales from './assets/scales.json'
 import {noteToNumber} from "./assets/chords.js";
-import ListItem from "./components/ListItem.jsx";
+import ListChord from "./components/ListChord.jsx";
+import ListScale from "./components/ListScale.jsx";
 
 function App() {
 
@@ -16,6 +17,7 @@ function App() {
 
     const [inputs, setInputs] = useState(['', '', '']);
     const [chordList, setChordList] = useState([]);
+    const [scaleList, setScaleList] = useState([]);
     const [mode, setMode] = useState(0);
 
     function addInput() {
@@ -43,22 +45,34 @@ function App() {
     }
 
     useEffect(() => {
-        const filteredChords = chords.filter((chord) => {
-            return inputs.every((input) => {
-                if (!input) return true;
-                
-                const noteInput = noteToNumber(input);
-                return chord.chord.includes(noteInput[0]) || chord.chord.includes(noteInput[1]);
+        if (mode === 0) {
+            const filteredChords = chords.filter((chord) => {
+                return inputs.every((input) => {
+                    if (!input) return true;
+
+                    const noteInput = noteToNumber(input);
+                    return chord.chord.includes(noteInput[0]) || chord.chord.includes(noteInput[1]);
+                });
             });
-        });
-        setChordList(filteredChords);
-    }, [inputs]);
+            setChordList(filteredChords);
+        } else {
+            const filteredScales = scales.filter((scale) => {
+                return inputs.every((input) => {
+                    if (!input) return true;
+
+                    const noteInput = noteToNumber(input);
+                    return scale.scale.includes(noteInput[0]) || scale.scale.includes(noteInput[1]);
+                });
+            });
+            console.log(filteredScales);
+            setScaleList(filteredScales);
+        }
+    }, [inputs, mode]);
 
 
     return (
         <>
             <div className="container">
-                {mode === 0 ? "JAAA" : "NEIIIN"}
                 <div className="input-container">
                     { inputs.map((input, index) => (
                         <input className="note-input" key={index} value={input}
@@ -67,10 +81,14 @@ function App() {
                     <button onClick={() => addInput()}>add Note</button>
                 </div>
 
-                <button onClick={() => switchMode()}>Mode</button>
+                <button onClick={() => switchMode()}>{mode === 0 ? "Chord" : "Scale"}</button>
 
-                { chordList.map((chord) => (
-                    <ListItem key={chord.name} name={chord.name} chord={chord.chord}></ListItem>
+                { mode === 0 && chordList.map((chord) => (
+                    <ListChord key={chord.name} name={chord.name} chord={chord.chord}></ListChord>
+                )) }
+
+                { mode === 1 && scaleList.map((scale) => (
+                    <ListScale key={scale.name} name={scale.name} scale={scale.scale}></ListScale>
                 )) }
 
             </div>

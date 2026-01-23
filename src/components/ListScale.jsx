@@ -1,9 +1,8 @@
 import "./ListItem.css";
 import {numberToNote} from "../assets/chords.js";
 
-function ListItem({name, chord}) {
+function ListScale({name, scale}) {
 
-    //const whiteKeys = [1,3,5,6,8,10,12,13,15,17,18,20,22,24];
     const blackKeys = [2,4,7,9,11,14,16,19,21,23];
 
     const keys = Array.from({length: 24}, (_,i)=>i+1);
@@ -16,7 +15,7 @@ function ListItem({name, chord}) {
 
                 {keys.map((note, index) => {
                     const isBlack = blackKeys.includes(note);
-                    const isActive = chord.includes(note);
+                    const isActive = scale.includes(note);
 
                     return (
                         <div
@@ -32,21 +31,10 @@ function ListItem({name, chord}) {
                         </div>
                     );
                 })}
-
-
-                {
-                //{ "test" + (1 === 2 ? " abc" : "")}
-                    // {{left: ((note - 1) * 48 - 16) + "px"}}
-
-                /*[].map(note => (
-                <p key={note} className={"list-item" + (chord.includes(note) ? " list-item-active" : "")}>{note} = {chord.includes(note) ? "Ja" : "Nein"}</p>
-                ))*/
-                }
-
             </div>
 
         </div>
     )
 }
 
-export default ListItem
+export default ListScale;
